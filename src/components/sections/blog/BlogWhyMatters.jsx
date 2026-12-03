@@ -22,7 +22,7 @@ export default function BlogWhyMatters() {
 
         <ul className="blog-matters__list">
           {whyMatters.bullets.map((text, i) => (
-            <AnimateIn key={text} delay={i * 0.06} as="li">
+            <AnimateIn key={text} delay={i * 0.06} as="li" className="blog-matters__cell">
               <motion.div
                 className="blog-matters__item"
                 whileHover={{ y: -3 }}

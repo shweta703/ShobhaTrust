@@ -1,0 +1,35 @@
+/* Tighter vertical rhythm on About page only */
+.about-page {
+  --about-section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  --section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.about-page .about-intro {
+  padding-block: var(--about-section-padding);
+}
+
+.about-page .mv-section,
+.about-page .amcta-section {
+  padding-block: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.about-page .mv-header {
+  margin-bottom: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.about-page .team-section {
+  padding-block: var(--about-section-padding);
+}
+
+.about-page .csr-section {
+  padding-block: var(--about-section-padding);
+}
+
+.about-page .aos-section,
+.about-page .about-matters {
+  padding-block: var(--about-section-padding);
+}
+
+.about-page .section-header {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}

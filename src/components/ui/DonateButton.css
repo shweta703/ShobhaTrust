@@ -1,0 +1,141 @@
+.donate-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #fff;
+  background: linear-gradient(135deg, #c0457a 0%, #a678b5 52%, #7d5294 100%);
+  box-shadow:
+    0 4px 18px rgba(166, 78, 122, 0.45),
+    0 1px 4px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.donate-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 8px 28px rgba(166, 78, 122, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.donate-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.donate-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 65%
+  );
+  background-size: 220% 100%;
+  background-position: 120% 0;
+  animation: donateShimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.donate-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.donate-btn__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(192, 69, 122, 0.55);
+  animation: donatePulse 2s ease-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.donate-btn__icon {
+  flex-shrink: 0;
+  animation: heartBeat 1.4s ease infinite;
+}
+
+.donate-btn--lg {
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+}
+
+.donate-btn--mobile {
+  width: 100%;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+@keyframes donateShimmer {
+  0% {
+    background-position: 120% 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -20% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes donatePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(192, 69, 122, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(192, 69, 122, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(192, 69, 122, 0);
+  }
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.25);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.18);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-btn::after,
+  .donate-btn__pulse,
+  .donate-btn__icon {
+    animation: none;
+  }
+}

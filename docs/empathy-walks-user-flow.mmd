@@ -1,0 +1,26 @@
+flowchart TD
+    A([Visit Website / App]) --> B{Login or register?}
+    B -->|Existing| C((Login))
+    B -->|New User| D[Register as Free User]
+    D --> C
+    C --> E{User role?}
+
+    E -->|Staff User| F[Staff Dashboard]
+    F --> G[Log Empathy Walk]
+    G --> H["Enter: person walked with + key learnings"]
+    H --> I[Submit Walk Record]
+    I --> J{Share Assignment?}
+    J -->|Yes| K["Add Assignment - auto delete 10 days"]
+    J -->|No| L([Walk recorded])
+    K --> L
+
+    E -->|Free User| M[Free User Dashboard]
+    M --> N["Watch YouTube Videos - SSO linked"]
+    M --> G
+
+    E -->|Organization Admin| O[Organization Dashboard]
+    O --> P[Company-wide Reports Download]
+
+    E -->|Super Admin| Q[Platform Admin Dashboard]
+    Q --> R[All Organizations Reports]
+    Q --> S["Manage Orgs, Users, Videos, Assignments"]

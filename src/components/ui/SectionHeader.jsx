@@ -1,9 +1,16 @@
 import AnimateIn from './AnimateIn';
 import './SectionHeader.css';
 
-export default function SectionHeader({ label, title, description, align = 'center', light = false }) {
+export default function SectionHeader({ label, title, description, align = 'center', light = false, compact = false }) {
+  const classes = [
+    'section-header',
+    `section-header--${align}`,
+    light ? 'section-header--light' : '',
+    compact ? 'section-header--compact' : '',
+  ].filter(Boolean).join(' ');
+
   return (
-    <div className={`section-header section-header--${align} ${light ? 'section-header--light' : ''}`}>
+    <div className={classes}>
       {label && (
         <AnimateIn delay={0}>
           <span className="section-header__label">{label}</span>

@@ -4,6 +4,16 @@
   margin-bottom: clamp(2.25rem, 4vw, 3rem);
 }
 
+@media (min-width: 1024px) {
+  .volunteer-why .section-header {
+    max-width: 760px;
+  }
+
+  .volunteer-why .section-header__title {
+    white-space: nowrap;
+  }
+}
+
 .volunteer-why__grid {
   display: grid;
   gap: 1.25rem;

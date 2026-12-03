@@ -1,0 +1,88 @@
+/* ══════════════════════════════════════════════
+   Blog Page — scoped layout & hero
+══════════════════════════════════════════════ */
+.blog-page {
+  --blog-section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  --section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.blog-page .section {
+  padding-block: var(--blog-section-padding);
+}
+
+.blog-page .section-header {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Brighter, warmer hero */
+.blog-page .page-hero--has-image {
+  background-image: none;
+  background-color: #8a6a9a;
+}
+
+.blog-page .page-hero--has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--page-hero-image);
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  filter: brightness(1.14) saturate(1.08);
+  z-index: 0;
+}
+
+.blog-page .page-hero--has-image .page-hero__overlay {
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    rgba(13, 33, 55, 0.5) 0%,
+    rgba(125, 82, 148, 0.26) 46%,
+    rgba(255, 235, 220, 0.14) 100%
+  );
+}
+
+.blog-page .page-hero__content {
+  z-index: 2;
+}
+
+.blog-page .page-hero__title {
+  text-shadow: 0 2px 28px rgba(13, 33, 55, 0.45);
+}
+
+.blog-page .page-hero__desc {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 12px rgba(13, 33, 55, 0.35);
+}
+
+.blog-page .page-hero__breadcrumb {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.blog-page .page-hero__breadcrumb a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Intro → impact → categories transition */
+.blog-page .blog-intro {
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.blog-page .blog-impact {
+  padding-top: clamp(1.25rem, 2vw, 1.75rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.blog-page .blog-posts {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.blog-page .blog-categories {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+/* Why matters — reduce excess vertical padding */
+.blog-page .blog-matters {
+  padding-block: var(--blog-section-padding);
+}

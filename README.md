@@ -1,89 +1,110 @@
 # Shobha Trust Website
 
-A modern, premium React website for [Shobha Trust](https://shobhatrust.org/) — Preventive Oncology NGO focused on early cancer prevention, awareness, and screening across Bengaluru, Karnataka, and rural India.
+Production React site for [Shobha Trust](https://shobhatrust.org/) — cancer prevention NGO.
 
 **Tagline:** *Every Life Deserves a Chance*
 
-## Tech Stack
+## Tech stack
 
-- React 19 + Vite
-- React Router (multi-page)
-- Framer Motion (animations)
+- React 19 + Vite 8
+- React Router 7
+- Framer Motion
+- EmailJS (Contact + Volunteer forms)
 - React Icons
-- CSS custom properties (brand design tokens)
 
-## Brand Colors
-
-| Token | Hex | Usage |
-|-------|-----|--------|
-| Primary (lavender) | `#A678B5` | Buttons, accents, highlights |
-| Secondary (navy) | `#0D2137` | Text, footer, overlays |
-| Background | `#FAF9FC` | Page background |
-
-Logo: `src/assets/ShobhaTrust Logo.png`
-
-## Getting Started
+## Local setup
 
 ```bash
 npm install
+cp .env.example .env   # already configured for EmailJS
 npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173)
 
-## Build for Production
+## Production build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-Deploy the `dist/` folder. SPA routing is configured via `public/_redirects` (Netlify) — add equivalent rewrites for other hosts.
+Output is in `dist/`.
 
-## Pages
+## Deploy
 
-| Route | Content |
-|-------|---------|
-| `/` | Hero background carousel, credentials, about, focus areas, Project Udharam, impact, founder, CTA |
-| `/about` | Full story, mission/vision, founder, team |
-| `/programs` | Focus areas, all programs, deep dives |
-| `/impact` | Stats, gallery, testimonials |
-| `/donate` | Donation tiers + form (80G/12A/CSR) |
-| `/volunteer` | Roles + signup form |
-| `/contact` | Form, phone, map |
+### Netlify (recommended)
 
-## Project Structure
+1. Connect the repo in Netlify (or drag-and-drop `dist/`).
+2. Build settings are in `netlify.toml` (`npm run build` → publish `dist`).
+3. Add environment variables (optional if using built-in fallbacks):
+
+| Variable | Purpose |
+|----------|---------|
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS service |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |
+| `VITE_EMAILJS_CONTACT_TEMPLATE_ID` | Contact form template |
+| `VITE_EMAILJS_VOLUNTEER_TEMPLATE_ID` | Volunteer form template |
+
+4. In EmailJS → Account → Security, allow your production domain (e.g. `shobhatrust.org`).
+
+SPA routes are handled by `public/_redirects` and `netlify.toml`.
+
+### Vercel
+
+1. Import the repo; framework preset Vite is fine.
+2. Set the same `VITE_EMAILJS_*` env vars.
+3. `vercel.json` provides SPA rewrites + security headers.
+
+### Manual / other hosts
+
+Upload the contents of `dist/` to any static host. Configure an SPA fallback so all routes serve `index.html`.
+
+## Environment variables
+
+Copy `.env.example` → `.env` for local development.  
+Do **not** commit `.env` (already gitignored).  
+EmailJS public keys are client-side by design; still restrict domains in the EmailJS dashboard.
+
+## Routes
+
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/about` | About |
+| `/programs` | Programs / events |
+| `/project-udharam` | Project Udharam |
+| `/blog` | Blog / stories |
+| `/donate` | Donate |
+| `/volunteer` | Volunteer |
+| `/contact` | Contact |
+| `/impact` | Redirects to `/blog` |
+
+## Project structure
 
 ```
 src/
-├── assets/           # Logo, hero images
+├── assets/
+├── config/emailjs.js
 ├── constants/brand.js
-├── pages/            # Route pages
-├── components/
-│   ├── layout/       # Navbar, Footer, Layout
-│   ├── sections/     # Reusable sections
-│   │   └── home/     # Home-only sections
-│   └── ui/
-├── data/content.js   # All copy & carousel URLs
-└── index.css         # Design tokens
+├── data/
+├── pages/
+├── components/layout|sections|ui/
+├── utils/
+└── index.css
+public/
+├── _redirects
+├── robots.txt
+├── sitemap.xml
+└── documents/
 ```
 
-## Customization
+## Scripts
 
-- **Content**: `src/data/content.js` → `homePage` object
-- **Carousel images**: `homePage.hero.carousel` + `src/assets/hero.png`
-- **Colors**: CSS variables in `src/index.css`
-- **Logo**: Replace `src/assets/ShobhaTrust Logo.png`
-
-## Features
-
-- Full-bleed hero background image carousel
-- Official Shobha Trust logo in navbar & footer
-- Purple/navy brand theme matching logo
-- Sticky transparent navbar on home hero
-- 7 routed pages + 404
-- Framer Motion animations
-- Animated impact counters
-- Gallery lightbox & testimonial carousel
-- SEO meta tags & per-page titles
-- Mobile-first responsive design
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Local development |
+| `npm run build` | Production build |
+| `npm run preview` | Preview production build |
+| `npm run lint` | ESLint |
+| `npm run predeploy` | Lint + build (sanity check before ship) |

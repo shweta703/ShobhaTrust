@@ -1,0 +1,93 @@
+/* ══════════════════════════════════════════════
+   Contact Page — scoped layout & hero
+══════════════════════════════════════════════ */
+.contact-page {
+  --contact-section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  --section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.contact-page .section {
+  padding-block: var(--contact-section-padding);
+}
+
+.contact-page .section-header {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Brighter hero — face visible, warm overlay */
+.contact-page .page-hero--has-image {
+  background-image: none;
+  background-color: #9a8aab;
+}
+
+.contact-page .page-hero--has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--page-hero-image);
+  background-size: cover;
+  background-position: center 18%;
+  background-repeat: no-repeat;
+  filter: brightness(1.16) saturate(1.06);
+  z-index: 0;
+}
+
+.contact-page .page-hero--has-image .page-hero__overlay {
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    rgba(13, 33, 55, 0.48) 0%,
+    rgba(125, 82, 148, 0.22) 42%,
+    rgba(255, 240, 225, 0.12) 100%
+  );
+}
+
+.contact-page .page-hero__content {
+  z-index: 2;
+}
+
+.contact-page .page-hero__title {
+  text-shadow: 0 2px 28px rgba(13, 33, 55, 0.45);
+}
+
+.contact-page .page-hero__desc {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 12px rgba(13, 33, 55, 0.35);
+}
+
+.contact-page .page-hero__breadcrumb {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.contact-page .page-hero__breadcrumb a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Section rhythm */
+.contact-page .contact-intro {
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.contact-page .contact-main {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.contact-page .contact-faq {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.contact-page .contact-map {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.contact-page .contact-cta {
+  padding-block: var(--contact-section-padding);
+}
+
+@media (max-width: 599px) {
+  .contact-page .page-hero--has-image::before {
+    background-position: center 12%;
+  }
+}

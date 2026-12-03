@@ -1,4 +1,42 @@
-/* Subtle section entrance polish on home page */
+/* ══════════════════════════════════════════════
+   Homepage Color Palette Scope
+   Scoped to .home-page so other pages are unaffected.
+══════════════════════════════════════════════ */
+.home-page {
+  --color-primary:       #996CAB;
+  --color-primary-dark:  #7d5294;
+  --color-primary-light: #c4a3d0;
+  --color-primary-rgb:   153, 108, 171;
+  --color-border:        rgba(153, 108, 171, 0.2);
+  --color-bg-alt:        #faf7fc;
+  --shadow-purple:       0 8px 32px rgba(153, 108, 171, 0.22);
+  --shadow-lg:           0 20px 50px rgba(125, 82, 148, 0.16);
+  --section-padding:     clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.home-page .section {
+  padding-block: var(--section-padding);
+}
+
+.home-page .home-impact {
+  padding-block: var(--section-padding);
+}
+
+.home-page .page-cta {
+  padding-block: var(--section-padding);
+}
+
+@media (min-width: 1024px) {
+  .home-page .page-cta__inner {
+    max-width: 760px;
+  }
+
+  .home-page .page-cta__inner h2 {
+    white-space: nowrap;
+  }
+}
+
+/* Section entrance animation */
 .home-page section {
   position: relative;
 }
@@ -9,17 +47,11 @@
 
 .home-page .section:nth-child(2) { animation-delay: 0.05s; }
 .home-page .section:nth-child(3) { animation-delay: 0.08s; }
-.home-page .section:nth-child(4) { animation-delay: 0.1s; }
+.home-page .section:nth-child(4) { animation-delay: 0.1s;  }
 
 @keyframes sectionFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

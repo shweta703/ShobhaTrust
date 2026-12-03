@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   HiOutlineShieldCheck,
   HiOutlineSearchCircle,
@@ -24,6 +24,11 @@ const iconMap = {
 };
 
 export default function BlogCategories() {
+  const reduceMotion = useReducedMotion();
+  const canHover =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   return (
     <section className="section section--alt blog-categories" id="blog-categories">
       <div className="container">
@@ -33,10 +38,10 @@ export default function BlogCategories() {
           {categories.items.map((item, i) => {
             const Icon = iconMap[item.icon];
             return (
-              <AnimateIn key={item.title} delay={i * 0.05} as="li">
+              <AnimateIn key={item.title} delay={i * 0.05} as="li" className="blog-categories__cell">
                 <motion.article
                   className="blog-categories__card"
-                  whileHover={{ y: -6 }}
+                  whileHover={!reduceMotion && canHover ? { y: -6 } : undefined}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                 >
                   <span className="blog-categories__icon" aria-hidden="true">

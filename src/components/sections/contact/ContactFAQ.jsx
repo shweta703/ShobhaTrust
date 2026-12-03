@@ -17,7 +17,7 @@ export default function ContactFAQ() {
   };
 
   return (
-    <section className="section section--alt contact-faq" id="faq">
+    <section className="section contact-faq" id="faq">
       <div className="container contact-faq__wrap">
         <SectionHeader label={faq.label} title={faq.title} align="center" />
 

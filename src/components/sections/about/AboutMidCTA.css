@@ -1,0 +1,142 @@
+/* ══════════════════════════════════════
+   AboutMidCTA — Join Us Banner
+══════════════════════════════════════ */
+.amcta-section {
+  position: relative;
+  padding: var(--section-padding) 0;
+  background: linear-gradient(135deg, #17103a 0%, #0d2137 40%, #1a0d2e 100%);
+  overflow: hidden;
+}
+
+/* Decorative blobs */
+.amcta-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.amcta-blob--1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(192, 69, 122, 0.22) 0%, transparent 70%);
+  top: -160px; left: -100px;
+}
+
+.amcta-blob--2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(125, 82, 148, 0.2) 0%, transparent 70%);
+  bottom: -120px; right: -80px;
+}
+
+.amcta-blob--3 {
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(153, 108, 171, 0.15) 0%, transparent 70%);
+  top: 40%; left: 55%;
+}
+
+/* ── Inner ── */
+.amcta-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Content ── */
+.amcta-content {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Eyebrow */
+.amcta-eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #e07aa0 0%, #c4a3d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+}
+
+/* Heading */
+.amcta-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.amcta-br {
+  display: none;
+}
+
+/* Supporting text */
+.amcta-text {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+@media (min-width: 1024px) {
+  .amcta-content {
+    max-width: 980px;
+  }
+
+  .amcta-title {
+    white-space: nowrap;
+  }
+
+  .amcta-text {
+    max-width: 860px;
+  }
+}
+
+/* Buttons */
+.amcta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.amcta-btn-primary {
+  background: #ffffff !important;
+  color: #7d5294 !important;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25) !important;
+  font-weight: 700 !important;
+}
+
+.amcta-btn-primary:hover {
+  box-shadow: 0 10px 32px rgba(0,0,0,0.35) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Trust note */
+.amcta-trust {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.02em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .amcta-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .amcta-actions .btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+}

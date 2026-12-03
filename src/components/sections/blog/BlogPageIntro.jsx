@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { blogPage } from '../../../data/content';
 import AnimateIn from '../../ui/AnimateIn';
 import './BlogPageIntro.css';
@@ -24,18 +23,6 @@ export default function BlogPageIntro() {
             ))}
           </div>
         </div>
-
-        <AnimateIn delay={0.15}>
-          <motion.figure
-            className="blog-intro__highlight"
-            initial={false}
-            whileHover={{ y: -4 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-          >
-            <span className="blog-intro__highlight-label">Our belief</span>
-            <blockquote className="blog-intro__highlight-quote">{intro.closing}</blockquote>
-          </motion.figure>
-        </AnimateIn>
       </div>
     </section>
   );

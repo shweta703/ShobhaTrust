@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { volunteerPage } from '../../../data/content';
+import { emailjsConfig } from '../../../config/emailjs';
+import { sanitizeForm, validateRequired } from '../../../utils/form';
+import { getSendFailureMessage, sendEmail } from '../../../utils/sendEmail';
 import AnimateIn from '../../ui/AnimateIn';
 import SectionHeader from '../../ui/SectionHeader';
 import Button from '../../ui/Button';
@@ -18,19 +21,50 @@ const initialState = {
   availability: '',
 };
 
+const REQUIRED_FIELDS = ['name', 'email', 'phone', 'city', 'profession', 'interest', 'availability'];
+
 export default function VolunteerForm() {
   const [formState, setFormState] = useState(initialState);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormState(initialState);
-    setTimeout(() => setSubmitted(false), 5000);
+    setSubmitError('');
+    const sanitized = sanitizeForm(formState);
+    const nextErrors = validateRequired(sanitized, REQUIRED_FIELDS);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setLoading(true);
+    try {
+      await sendEmail(emailjsConfig.templates.volunteer, sanitized);
+      setSubmitted(true);
+      setFormState(initialState);
+      setErrors({});
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (error) {
+      console.error('EmailJS error:', error?.text || error);
+      setSubmitError(
+        getSendFailureMessage(error, 'Failed to send application. Please try again.'),
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e) => {
-    setFormState((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormState((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
   };
 
   return (
@@ -52,7 +86,14 @@ export default function VolunteerForm() {
                   value={formState.name}
                   onChange={handleChange}
                   placeholder="Your full name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'vol-name-error' : undefined}
                 />
+                {errors.name && (
+                  <p id="vol-name-error" className="form-field-error" role="alert">
+                    {errors.name}
+                  </p>
+                )}
               </div>
               <div className="volunteer-form__field">
                 <label htmlFor="vol-email">Email Address</label>
@@ -65,7 +106,14 @@ export default function VolunteerForm() {
                   value={formState.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'vol-email-error' : undefined}
                 />
+                {errors.email && (
+                  <p id="vol-email-error" className="form-field-error" role="alert">
+                    {errors.email}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -81,7 +129,14 @@ export default function VolunteerForm() {
                   value={formState.phone}
                   onChange={handleChange}
                   placeholder="+91 XXXXX XXXXX"
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'vol-phone-error' : undefined}
                 />
+                {errors.phone && (
+                  <p id="vol-phone-error" className="form-field-error" role="alert">
+                    {errors.phone}
+                  </p>
+                )}
               </div>
               <div className="volunteer-form__field">
                 <label htmlFor="vol-city">City</label>
@@ -94,7 +149,14 @@ export default function VolunteerForm() {
                   value={formState.city}
                   onChange={handleChange}
                   placeholder="Your city"
+                  aria-invalid={Boolean(errors.city)}
+                  aria-describedby={errors.city ? 'vol-city-error' : undefined}
                 />
+                {errors.city && (
+                  <p id="vol-city-error" className="form-field-error" role="alert">
+                    {errors.city}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -108,7 +170,14 @@ export default function VolunteerForm() {
                 value={formState.profession}
                 onChange={handleChange}
                 placeholder="e.g. Student, Healthcare professional, Corporate"
+                aria-invalid={Boolean(errors.profession)}
+                aria-describedby={errors.profession ? 'vol-profession-error' : undefined}
               />
+              {errors.profession && (
+                <p id="vol-profession-error" className="form-field-error" role="alert">
+                  {errors.profession}
+                </p>
+              )}
             </div>
 
             <div className="volunteer-form__row">
@@ -120,6 +189,8 @@ export default function VolunteerForm() {
                   required
                   value={formState.interest}
                   onChange={handleChange}
+                  aria-invalid={Boolean(errors.interest)}
+                  aria-describedby={errors.interest ? 'vol-interest-error' : undefined}
                 >
                   <option value="" disabled>
                     Select an area
@@ -130,6 +201,11 @@ export default function VolunteerForm() {
                     </option>
                   ))}
                 </select>
+                {errors.interest && (
+                  <p id="vol-interest-error" className="form-field-error" role="alert">
+                    {errors.interest}
+                  </p>
+                )}
               </div>
               <div className="volunteer-form__field">
                 <label htmlFor="vol-availability">Availability</label>
@@ -139,6 +215,8 @@ export default function VolunteerForm() {
                   required
                   value={formState.availability}
                   onChange={handleChange}
+                  aria-invalid={Boolean(errors.availability)}
+                  aria-describedby={errors.availability ? 'vol-availability-error' : undefined}
                 >
                   <option value="" disabled>
                     Select availability
@@ -149,12 +227,23 @@ export default function VolunteerForm() {
                     </option>
                   ))}
                 </select>
+                {errors.availability && (
+                  <p id="vol-availability-error" className="form-field-error" role="alert">
+                    {errors.availability}
+                  </p>
+                )}
               </div>
             </div>
 
-            <Button type="submit" variant="primary" size="lg">
-              {submitted ? 'Application Sent!' : form.submitLabel}
+            <Button type="submit" variant="primary" size="lg" disabled={loading}>
+              {loading ? 'Sending...' : submitted ? 'Application Sent!' : form.submitLabel}
             </Button>
+
+            {submitError && (
+              <p className="form-submit-error" role="alert">
+                {submitError}
+              </p>
+            )}
 
             {submitted && (
               <motion.p

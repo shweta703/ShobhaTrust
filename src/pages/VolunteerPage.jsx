@@ -3,10 +3,11 @@ import VolunteerPageIntro from '../components/sections/volunteer/VolunteerPageIn
 import VolunteerWhy from '../components/sections/volunteer/VolunteerWhy';
 import VolunteerForm from '../components/sections/volunteer/VolunteerForm';
 import { pageHero } from '../data/content';
+import './VolunteerPage.css';
 
 export default function VolunteerPage() {
   return (
-    <>
+    <div className="volunteer-page">
       <PageHero
         title={pageHero.volunteer.title}
         description={pageHero.volunteer.description}
@@ -16,6 +17,6 @@ export default function VolunteerPage() {
       <VolunteerPageIntro />
       <VolunteerWhy />
       <VolunteerForm />
-    </>
+    </div>
   );
 }

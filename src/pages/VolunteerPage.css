@@ -1,0 +1,38 @@
+/* ══════════════════════════════════════════════
+   Volunteer Page — tighter section rhythm
+══════════════════════════════════════════════ */
+.volunteer-page {
+  --volunteer-section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  --section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.volunteer-page .section {
+  padding-block: var(--volunteer-section-padding);
+}
+
+.volunteer-page .section-header {
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.volunteer-page .volunteer-intro {
+  padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding-bottom: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.volunteer-page .volunteer-why {
+  padding-top: clamp(1.25rem, 2vw, 1.65rem);
+  padding-bottom: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.volunteer-page .volunteer-why .section-header {
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.volunteer-page .volunteer-form-section {
+  padding-top: clamp(1.25rem, 2vw, 1.65rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.volunteer-page .volunteer-form-section .section-header {
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}

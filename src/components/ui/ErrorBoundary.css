@@ -1,0 +1,29 @@
+.error-boundary {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding: var(--section-padding) 1.25rem;
+  background: var(--color-bg-alt);
+}
+
+.error-boundary__inner {
+  max-width: 28rem;
+  text-align: center;
+}
+
+.error-boundary__inner h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.error-boundary__inner p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.error-boundary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}

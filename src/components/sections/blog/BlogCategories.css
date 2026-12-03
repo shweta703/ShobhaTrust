@@ -1,44 +1,66 @@
 .blog-categories .section-header {
   max-width: 640px;
   margin-inline: auto;
-  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.blog-categories .section-header__label {
+  background: linear-gradient(135deg, #c0457a 0%, #7d5294 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .blog-categories__grid {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.15rem;
   list-style: none;
   margin: 0;
   padding: 0;
+  align-items: stretch;
 }
 
 @media (min-width: 600px) {
   .blog-categories__grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
   }
 }
 
 @media (min-width: 1024px) {
   .blog-categories__grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    gap: 1.35rem;
   }
+}
+
+.blog-categories__cell {
+  display: flex;
+  height: 100%;
+}
+
+.blog-categories__cell > * {
+  flex: 1;
+  display: flex;
+  width: 100%;
 }
 
 .blog-categories__card {
   height: 100%;
-  padding: 1.5rem 1.35rem 1.5rem;
+  width: 100%;
+  padding: 1.45rem 1.3rem 1.4rem;
   background: var(--color-white);
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(125, 82, 148, 0.12);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition);
+  transition: box-shadow var(--transition), border-color var(--transition);
   display: flex;
   flex-direction: column;
 }
 
 .blog-categories__card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 12px 32px rgba(125, 82, 148, 0.12);
+  border-color: rgba(192, 69, 122, 0.2);
 }
 
 .blog-categories__icon {
@@ -48,16 +70,19 @@
   width: 48px;
   height: 48px;
   border-radius: var(--radius-sm);
-  background: rgba(var(--color-primary-rgb), 0.12);
+  background: linear-gradient(135deg, rgba(192, 69, 122, 0.12), rgba(125, 82, 148, 0.1));
   color: var(--color-primary-dark);
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
+  flex-shrink: 0;
 }
 
 .blog-categories__card h3 {
+  font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   letter-spacing: -0.02em;
+  color: var(--color-secondary);
 }
 
 .blog-categories__card p {
@@ -77,4 +102,5 @@
   color: var(--color-primary-dark);
   padding-top: 0.85rem;
   border-top: 1px dashed rgba(166, 120, 181, 0.35);
+  margin-top: auto;
 }

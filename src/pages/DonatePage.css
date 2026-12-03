@@ -1,0 +1,88 @@
+/* ══════════════════════════════════════════════
+   Donate Page — scoped layout & hero
+══════════════════════════════════════════════ */
+.donate-page {
+  --donate-section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  --section-padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.donate-page .section {
+  padding-block: var(--donate-section-padding);
+}
+
+.donate-page .section-header {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Brighter, warmer hero */
+.donate-page .page-hero--has-image {
+  background-image: none;
+  background-color: #9a8aab;
+}
+
+.donate-page .page-hero--has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--page-hero-image);
+  background-size: cover;
+  background-position: center 28%;
+  background-repeat: no-repeat;
+  filter: brightness(1.14) saturate(1.08);
+  z-index: 0;
+}
+
+.donate-page .page-hero--has-image .page-hero__overlay {
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    rgba(13, 33, 55, 0.5) 0%,
+    rgba(125, 82, 148, 0.26) 46%,
+    rgba(255, 235, 220, 0.14) 100%
+  );
+}
+
+.donate-page .page-hero__content {
+  z-index: 2;
+}
+
+.donate-page .page-hero__title {
+  text-shadow: 0 2px 28px rgba(13, 33, 55, 0.45);
+}
+
+.donate-page .page-hero__desc {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 12px rgba(13, 33, 55, 0.35);
+}
+
+.donate-page .page-hero__breadcrumb {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.donate-page .page-hero__breadcrumb a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Section rhythm — hero flows into why funding */
+.donate-page .donate-why {
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.donate-page .dt-section {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.donate-page .donate-payment {
+  padding-top: clamp(1.25rem, 2vw, 1.65rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.donate-page .dt-trust-strip {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.donate-page .dt-grid {
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}

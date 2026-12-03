@@ -1,115 +1,197 @@
+/* ══════════════════════════════════════════════
+   Section wrapper
+══════════════════════════════════════════════ */
 .about-intro {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  padding-block: var(--section-padding);
+  background: #ffffff;
 }
 
-.about-intro__glow {
+/* ── Decorative blobs ── */
+.about-intro__blob {
   position: absolute;
-  inset: -40% -20% auto -20%;
-  height: 70%;
-  background: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    rgba(166, 120, 181, 0.18) 0%,
-    transparent 65%
-  );
+  border-radius: 50%;
+  filter: blur(100px);
   pointer-events: none;
+  z-index: 0;
+}
+.about-intro__blob--1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(166,120,181,0.2) 0%, transparent 70%);
+  top: -180px; right: -80px;
+}
+.about-intro__blob--2 {
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(192,69,122,0.12) 0%, transparent 70%);
+  bottom: -80px; left: -60px;
+}
+.about-intro__blob--3 {
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(125,82,148,0.1) 0%, transparent 70%);
+  top: 50%; left: 42%;
 }
 
-.about-intro__grid {
+/* ══════════════════════════════════════════════
+   Two-column inner grid
+══════════════════════════════════════════════ */
+.about-intro__inner {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 2.5rem;
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
 }
 
-@media (min-width: 900px) {
-  .about-intro__grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 3.5rem;
-    align-items: center;
-  }
+
+/* ══════════════════════════════════════════════
+   LEFT — Content column
+══════════════════════════════════════════════ */
+.about-intro__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
-.about-intro__tagline {
+/* Eyebrow label */
+.about-intro__eyebrow {
+  display: inline-block;
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-size: 0.88rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #c0457a 0%, #7d5294 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+  width: fit-content;
+}
+
+/* Headline */
+.about-intro__headline {
+  font-size: clamp(2.2rem, 5.5vw, 3.75rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
   color: var(--color-secondary);
-  margin-bottom: 1.5rem;
-  background: linear-gradient(
-    108deg,
-    var(--color-secondary) 0%,
-    var(--color-primary-dark) 45%,
-    var(--color-primary) 100%
-  );
+  margin: 0 0 1.35rem;
+  max-width: 720px;
+}
+
+.about-intro__hl {
+  background: linear-gradient(120deg, #c0457a 0%, #7d5294 55%, #a678b5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Animated accent bar */
+.about-intro__divider {
+  height: 3px;
+  width: 72px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c0457a, #a678b5);
+  transform-origin: left;
+  margin-bottom: 1.65rem;
+}
+
+/* Prose */
 .about-intro__prose {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
 .about-intro__p {
+  font-size: 1rem;
+  line-height: 1.78;
   color: var(--color-text-muted);
-  font-size: 1.05rem;
-  line-height: 1.75;
   margin: 0;
 }
 
-.about-intro__mission {
-  margin: 0;
-  padding: clamp(1.75rem, 4vw, 2.25rem);
-  border-radius: var(--radius-lg);
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-lg);
+/* ── Stats strip ── */
+.about-intro__stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(125, 82, 148, 0.14);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.about-intro__stat {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 6rem;
+  padding: 0.25rem 1.25rem;
 }
 
-.about-intro__mission::before {
-  content: '';
+.about-intro__stat:first-child {
+  padding-left: 0;
+}
+
+.about-intro__stat-value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(135deg, #c0457a, #7d5294);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.3rem;
+}
+
+.about-intro__stat-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.about-intro__stat-sep {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    145deg,
-    rgba(166, 120, 181, 0.65),
-    rgba(13, 33, 55, 0.15) 50%,
-    rgba(166, 120, 181, 0.35)
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 2.5rem;
+  background: rgba(125, 82, 148, 0.18);
 }
 
-.about-intro__mission-label {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-primary-dark);
-  margin-bottom: 1rem;
-}
 
-.about-intro__mission-quote {
-  font-family: var(--font-heading);
-  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
-  font-weight: 700;
-  font-style: normal;
-  line-height: 1.45;
-  color: var(--color-text);
-  margin: 0;
-  letter-spacing: -0.02em;
+/* ══════════════════════════════════════════════
+   Responsive
+══════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .about-intro__stats {
+    padding: 1rem;
+  }
+
+  .about-intro__stat {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .about-intro__stat:first-child {
+    padding-left: 0;
+  }
+
+  .about-intro__stat-value {
+    font-size: 1.4rem;
+  }
+
 }

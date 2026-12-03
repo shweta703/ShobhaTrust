@@ -1,74 +1,173 @@
-.home-founder__grid {
-  display: grid;
-  gap: 2.5rem;
-  align-items: center;
+/* ══════════════════════════════════════
+   HomeFounder — Founder's Message Section
+══════════════════════════════════════ */
+.hfm {
+  background: linear-gradient(160deg, #faf7fc 0%, #f3eef8 100%);
 }
 
-@media (min-width: 900px) {
-  .home-founder__grid {
-    grid-template-columns: 280px 1fr;
-    gap: 3.5rem;
-  }
-}
-
-.home-founder__image-wrap {
-  border-radius: var(--radius-lg);
+.hfm__card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 3.5rem;
+  box-shadow: 0 8px 48px rgba(125, 82, 148, 0.1), 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid rgba(153, 108, 171, 0.14);
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  border: 4px solid var(--color-white);
 }
 
-.home-founder__image-wrap img {
+.hfm__card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #7d5294, #996CAB, #c4a3d0);
+  border-radius: 24px 24px 0 0;
+}
+
+.hfm__deco-quote {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  font-size: 5rem;
+  color: #996CAB;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* ── Two-column grid ── */
+.hfm__grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* ── Media Column ── */
+.hfm__media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hfm__img-wrap {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #996CAB;
+  box-shadow: 0 8px 24px rgba(153, 108, 171, 0.28);
+  flex-shrink: 0;
+}
+
+.hfm__img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
+  display: block;
 }
 
-.home-founder__label {
-  display: inline-block;
-  font-size: 0.78rem;
+.hfm__sig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.hfm__sig-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-secondary);
+  line-height: 1.2;
+}
+
+.hfm__sig-role {
+  font-size: 0.75rem;
+  color: #7d5294;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* ── Copy Column ── */
+.hfm__eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-secondary);
-  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #7d5294 0%, #996CAB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.6rem;
 }
 
-.home-founder__content h2 {
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
+.hfm__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: var(--color-secondary);
+  line-height: 1.25;
   margin-bottom: 1.5rem;
 }
 
-.home-founder__quote {
-  margin: 0 0 1.5rem;
-  padding: 1.75rem;
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  border-left: 4px solid var(--color-primary);
-  box-shadow: var(--shadow-md);
-}
-
-.home-founder__quote p {
-  font-size: 1.1rem;
-  font-style: italic;
-  line-height: 1.75;
-  color: var(--color-text);
-  margin-bottom: 1.25rem;
-}
-
-.home-founder__quote cite {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  font-style: normal;
-  color: var(--color-primary);
-}
-
-.home-founder__quote span {
-  display: block;
-  font-size: 0.85rem;
+.hfm__para {
+  font-size: 0.97rem;
   color: var(--color-text-muted);
-  margin-top: 0.25rem;
+  line-height: 1.78;
+  margin-bottom: 0.9rem;
+}
+
+.hfm__attribution {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #7d5294;
+  font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .hfm__card {
+    padding: 2.5rem 2rem;
+  }
+
+  .hfm__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hfm__media {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: flex-start;
+  }
+
+  .hfm__sig {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hfm__deco-quote {
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hfm__card {
+    padding: 2rem 1.25rem;
+  }
+
+  .hfm__img-wrap {
+    width: 100px;
+    height: 100px;
+  }
 }

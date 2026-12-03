@@ -1,0 +1,208 @@
+.blog-impact {
+  padding-top: clamp(1.25rem, 2vw, 1.75rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* Full-width rectangle container */
+.blog-impact__rect {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid rgba(125, 82, 148, 0.18);
+  box-shadow:
+    0 16px 40px rgba(125, 82, 148, 0.1),
+    0 2px 8px rgba(13, 33, 55, 0.04);
+}
+
+.blog-impact__rect-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, #c0457a 0%, #7d5294 50%, #996CAB 100%);
+}
+
+.blog-impact__rect-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .blog-impact__rect-grid {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    min-height: 280px;
+  }
+}
+
+/* Left panel — dark rectangle */
+.blog-impact__rect-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: linear-gradient(155deg, #1a1040 0%, #2d1f52 55%, #3d2860 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+  .blog-impact__rect-head {
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+  }
+}
+
+.blog-impact__label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #e07aa0 0%, #c4a3d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.blog-impact__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+  color: #fff;
+  margin: 0;
+}
+
+.blog-impact__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.blog-impact__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #c0457a, #7d5294);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.blog-impact__name {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.blog-impact__role {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0.15rem 0 0;
+  line-height: 1.4;
+}
+
+/* Right panel — story body */
+.blog-impact__rect-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: #fff;
+}
+
+@media (min-width: 768px) {
+  .blog-impact__rect-body {
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+  }
+}
+
+.blog-impact__prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.blog-impact__p {
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.blog-impact__quote {
+  position: relative;
+  margin: 0 0 1.15rem;
+  padding: 1rem 1.15rem 1rem 1.35rem;
+  border-radius: 4px;
+  background: rgba(125, 82, 148, 0.06);
+  border: 1px solid rgba(125, 82, 148, 0.12);
+  border-left: 3px solid #c0457a;
+}
+
+.blog-impact__quote-mark {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(192, 69, 122, 0.28);
+}
+
+.blog-impact__quote p {
+  font-family: var(--font-heading);
+  font-size: clamp(0.98rem, 2vw, 1.08rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-secondary);
+  margin: 0;
+}
+
+.blog-impact__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(125, 82, 148, 0.12);
+}
+
+.blog-impact__closing {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .blog-impact__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

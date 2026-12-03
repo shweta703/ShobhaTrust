@@ -1,7 +1,6 @@
 import logo from '../assets/Shoba-logo.png';
-import heroImage from '../assets/hero.png';
 
-export { logo, heroImage };
+export { logo };
 
 export const brand = {
   tagline: 'Every Life Deserves a Chance',

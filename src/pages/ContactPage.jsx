@@ -5,10 +5,11 @@ import ContactFAQ from '../components/sections/contact/ContactFAQ';
 import ContactMap from '../components/sections/contact/ContactMap';
 import ContactCTA from '../components/sections/contact/ContactCTA';
 import { pageHero } from '../data/content';
+import './ContactPage.css';
 
 export default function ContactPage() {
   return (
-    <>
+    <div className="contact-page">
       <PageHero
         title={pageHero.contact.title}
         description={pageHero.contact.description}
@@ -20,6 +21,6 @@ export default function ContactPage() {
       <ContactFAQ />
       <ContactMap />
       <ContactCTA />
-    </>
+    </div>
   );
 }

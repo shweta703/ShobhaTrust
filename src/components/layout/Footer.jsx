@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa';
+import { HiLocationMarker, HiMail, HiPhone } from 'react-icons/hi';
 import { footer, contact, routes } from '../../data/content';
 import { logo } from '../../constants/brand';
 import './Footer.css';
@@ -7,8 +8,8 @@ import './Footer.css';
 const socialIcons = {
   facebook: FaFacebookF,
   instagram: FaInstagram,
-  twitter: FaTwitter,
   linkedin: FaLinkedinIn,
+  youtube: FaYoutube,
 };
 
 export default function Footer() {
@@ -20,7 +21,6 @@ export default function Footer() {
             <Link to={routes.home} className="footer__logo">
               <img src={logo} alt="Shobha Trust" className="footer__logo-img" />
             </Link>
-            <p className="footer__tagline">{footer.tagline}</p>
           </div>
 
           <div className="footer__col">
@@ -28,7 +28,9 @@ export default function Footer() {
             <ul className="footer__links">
               {footer.quickLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to}>{link.label}</Link>
+                  <Link to={link.to}>
+                    <span>{link.label}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -38,9 +40,23 @@ export default function Footer() {
             <h4 className="footer__heading">Contact</h4>
             <ul className="footer__contact">
               <li>
+                <span className="footer__contact-icon" aria-hidden="true">
+                  <HiPhone size={16} />
+                </span>
                 <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
               </li>
-              <li>{contact.address}</li>
+              <li>
+                <span className="footer__contact-icon" aria-hidden="true">
+                  <HiMail size={16} />
+                </span>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </li>
+              <li>
+                <span className="footer__contact-icon" aria-hidden="true">
+                  <HiLocationMarker size={16} />
+                </span>
+                <span>{contact.address}</span>
+              </li>
             </ul>
           </div>
 
@@ -54,7 +70,7 @@ export default function Footer() {
                   <a
                     key={item.icon}
                     href={item.href}
-                    className="footer__social-link"
+                    className={`footer__social-link footer__social-link--${item.icon}`}
                     aria-label={item.label}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -70,9 +86,20 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
-          <p>
-            &copy; 2026 Shobha Trust. All rights reserved. Website by{' '}
-            <span className="footer__asteya">Asteya Services Pvt Ltd</span>.
+          <div className="footer__divider" aria-hidden="true" />
+          <p className="footer__copyright">
+            &copy; 2026 Shobha Trust. All Rights Reserved.
+          </p>
+          <p className="footer__credit">
+            Website by{' '}
+            <a
+              href="https://asteyaservices.com/"
+              className="footer__asteya"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Asteya Services Pvt Ltd
+            </a>
           </p>
         </div>
       </div>

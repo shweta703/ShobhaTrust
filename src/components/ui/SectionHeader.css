@@ -1,6 +1,10 @@
 .section-header {
   max-width: 640px;
-  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.section-header--compact {
+  margin-bottom: 1.1rem;
 }
 
 .section-header--center {
@@ -12,38 +16,69 @@
   text-align: left;
 }
 
+/* ── Eyebrow label ── */
 .section-header__label {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-secondary);
-  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #c0457a 0%, #7d5294 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.8rem;
 }
 
 .section-header--light .section-header__label {
-  color: var(--color-secondary-light);
+  background: linear-gradient(135deg, #e07aa0 0%, #c4a3d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
+/* ── Title ── */
 .section-header__title {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 700;
-  margin-bottom: 1rem;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--color-secondary);
 }
 
 .section-header--light .section-header__title {
   color: var(--color-white);
 }
 
+/* ── Description ── */
 .section-header__desc {
   font-size: 1.05rem;
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: 1.72;
+  max-width: 580px;
+}
+
+.section-header--center .section-header__desc {
+  margin-inline: auto;
 }
 
 .section-header--light .section-header__desc {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header__title {
+    font-size: clamp(1.5rem, 7vw, 1.9rem);
+  }
+
+  .section-header__desc {
+    font-size: 1rem;
+  }
 }

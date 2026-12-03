@@ -2,15 +2,18 @@ import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ScrollToTop from './ScrollToTop';
-import PageTitle from './PageTitle';
+import PageMeta from './PageMeta';
 
 export default function Layout() {
   return (
     <>
-      <PageTitle />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <PageMeta />
       <ScrollToTop />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Outlet />
       </main>
       <Footer />

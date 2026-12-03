@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const variants = {
   hidden: { opacity: 0, y: 32 },
@@ -16,7 +16,13 @@ export default function AnimateIn({
   as = 'div',
   direction = 'up',
 }) {
+  const reduceMotion = useReducedMotion();
   const Component = motion[as] || motion.div;
+
+  if (reduceMotion) {
+    const Static = as === 'div' ? 'div' : as;
+    return <Static className={className}>{children}</Static>;
+  }
 
   const offset = direction === 'up' ? 32 : direction === 'left' ? -32 : 32;
   const initial =

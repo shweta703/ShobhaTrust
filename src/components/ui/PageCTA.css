@@ -1,5 +1,5 @@
 .page-cta {
-  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  padding-block: clamp(2rem, 4vw, 3rem);
   background: linear-gradient(135deg, var(--color-secondary), var(--color-primary-dark));
 }
 
@@ -20,6 +20,8 @@
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.7;
   margin-bottom: 1.75rem;
+  max-width: 520px;
+  margin-inline: auto;
 }
 
 .page-cta__actions {
@@ -27,4 +29,24 @@
   flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .page-cta__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .page-cta__actions .btn-motion-wrap,
+  .page-cta__actions .btn {
+    width: 100%;
+  }
+
+  .page-cta__actions .btn {
+    justify-content: center;
+  }
+
+  .page-cta__inner h2 {
+    overflow-wrap: anywhere;
+  }
 }

@@ -23,7 +23,11 @@ export default function Button({
 
   if (to) {
     return (
-      <motion.div {...motionProps} style={{ display: 'inline-flex' }}>
+      <motion.div
+        {...motionProps}
+        className="btn-motion-wrap"
+        style={{ display: 'inline-flex', maxWidth: '100%' }}
+      >
         <Link to={to} className={classes} {...props}>
           {children}
         </Link>

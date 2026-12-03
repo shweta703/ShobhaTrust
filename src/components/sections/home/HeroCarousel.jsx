@@ -1,9 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiArrowRight } from 'react-icons/hi';
 import { homePage } from '../../../data/content';
-import { brand } from '../../../constants/brand';
 import Button from '../../ui/Button';
+import DonateButton from '../../ui/DonateButton';
 import './HeroCarousel.css';
 
 const { hero } = homePage;
@@ -19,7 +18,7 @@ export default function HeroCarousel() {
       setDirection(index > current ? 1 : -1);
       setCurrent((index + carouselSlides.length) % carouselSlides.length);
     },
-    [current, carouselSlides.length],
+    [current],
   );
 
   const next = useCallback(() => goTo(current + 1), [current, goTo]);
@@ -62,25 +61,20 @@ export default function HeroCarousel() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="hero-carousel__badge">Shobha Trust · Non-profit</span>
+          <h1 className="hero-carousel__headline">
+            {hero.headline[0]}
+            <br />
+            {hero.headline[1]}
+          </h1>
 
-          <h1 className="hero-carousel__headline">{hero.headline}</h1>
-
-          <p className="hero-carousel__subheadline">{hero.subheadline}</p>
-
-          <p className="hero-carousel__brand-tagline">{brand.tagline}</p>
+          <p className="hero-carousel__tagline">{hero.tagline}</p>
 
           <div className="hero-carousel__ctas">
-            <Button to={hero.primaryCta.to} variant="primary" size="lg">
-              {hero.primaryCta.label}
-              <HiArrowRight size={18} />
-            </Button>
+            <DonateButton to={hero.primaryCta.to} label={hero.primaryCta.label} size="lg" />
             <Button to={hero.secondaryCta.to} variant="ghost" size="lg">
               {hero.secondaryCta.label}
             </Button>
           </div>
-
-          <p className="hero-carousel__tagline">{hero.tagline}</p>
         </motion.div>
 
         <div className="hero-carousel__bottom" role="tablist" aria-label="Background slides">

@@ -1,3 +1,7 @@
+.home-why {
+  padding-block: var(--section-padding);
+}
+
 .home-why__inner {
   max-width: 800px;
   margin-inline: auto;
@@ -6,40 +10,42 @@
 
 .home-why__label {
   display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-secondary);
-  margin-bottom: 0.65rem;
+  background: linear-gradient(135deg, #c0457a 0%, #7d5294 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.85rem;
 }
 
-.home-why__inner h2 {
-  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+.home-why__title {
+  font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.025em;
+  color: var(--color-secondary);
+}
+
+.home-why__subtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
   margin-bottom: 1.25rem;
+  font-style: italic;
 }
 
 .home-why__text {
   color: var(--color-text-muted);
   line-height: 1.75;
-  margin-bottom: 2rem;
+  margin-bottom: 0.9rem;
 }
 
-.home-why__highlights {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.home-why__pill {
-  padding: 0.75rem 1.5rem;
-  background: var(--color-white);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-full);
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  box-shadow: var(--shadow-sm);
+.home-why__text--closing {
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--color-secondary);
 }

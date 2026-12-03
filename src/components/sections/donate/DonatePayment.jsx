@@ -40,8 +40,12 @@ export default function DonatePayment() {
         />
 
         <div className="donate-payment__grid">
-          <AnimateIn direction="left">
-            <div className="donate-payment__card donate-payment__card--bank">
+          <AnimateIn direction="left" className="donate-payment__cell">
+            <motion.div
+              className="donate-payment__card donate-payment__card--bank"
+              whileHover={{ y: -5 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               <div className="donate-payment__card-head">
                 <HiCreditCard size={22} aria-hidden="true" />
                 <h3>{payment.bank.title}</h3>
@@ -70,11 +74,15 @@ export default function DonatePayment() {
                   </div>
                 ))}
               </dl>
-            </div>
+            </motion.div>
           </AnimateIn>
 
-          <AnimateIn direction="right" delay={0.1}>
-            <div className="donate-payment__card donate-payment__card--upi">
+          <AnimateIn direction="right" delay={0.1} className="donate-payment__cell">
+            <motion.div
+              className="donate-payment__card donate-payment__card--upi"
+              whileHover={{ y: -5 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            >
               <h3>{payment.upi.title}</h3>
               <p className="donate-payment__upi-label">UPI ID</p>
               <div className="donate-payment__upi-row">
@@ -93,29 +101,37 @@ export default function DonatePayment() {
                 </button>
               </div>
 
-              <div className="donate-payment__qr">
-                <img
-                  src={upiQrCode}
-                  alt={`Shobha Trust UPI QR code — ${payment.upi.id}`}
-                  width={220}
-                  height={220}
-                  loading="lazy"
-                />
-                <span>{payment.upi.qrHint}</span>
-              </div>
-
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="lg"
-                  className="donate-payment__submit"
-                  onClick={handleDonateSecurely}
-                >
-                  {payment.submitLabel}
-                </Button>
+              <motion.div
+                className="donate-payment__qr-wrap"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="donate-payment__qr">
+                  <img
+                    src={upiQrCode}
+                    alt={`Shobha Trust UPI QR code — ${payment.upi.id}`}
+                    width={220}
+                    height={220}
+                    loading="lazy"
+                  />
+                  <span>{payment.upi.qrHint}</span>
+                </div>
               </motion.div>
-            </div>
+
+              <div className="donate-payment__submit-wrap">
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    className="donate-payment__submit"
+                    onClick={handleDonateSecurely}
+                  >
+                    {payment.submitLabel}
+                  </Button>
+                </motion.div>
+              </div>
+            </motion.div>
           </AnimateIn>
         </div>
       </div>
